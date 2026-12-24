@@ -1,0 +1,178 @@
+# FaceForensics++ Dataset Preparation and Validation
+
+## 1. Overview
+
+This document describes the dataset preparation, source-pair grouping, train-validation-test splitting, frame extraction, manifest standardization, and integrity validation performed for the DeepVerity AI project.
+
+The primary dataset selected for this research is FaceForensics++ (C23).
+
+The remote dataset subset was prepared to support still-image facial manipulation detection using a leakage-aware evaluation workflow.
+
+## 2. Dataset Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Dataset | FaceForensics++ |
+| Compression level | C23 |
+| Selected source pairs | 45 |
+| Total videos | 450 |
+| Categories | 5 |
+| Frames per video | 10 |
+| Total extracted frames | 4,500 |
+| Train split | 70% of source pairs |
+| Validation split | 15% of source pairs |
+| Test split | 15% of source pairs |
+| Split seed | 42 |
+
+## 3. Dataset Categories
+
+The selected dataset subset contains the following categories:
+
+| Category | Label | Description |
+|---|---:|---|
+| Original | 0 | Authentic facial images |
+| Deepfakes | 1 | Manipulated facial images |
+| Face2Face | 1 | Manipulated facial images |
+| FaceShifter | 1 | Manipulated facial images |
+| FaceSwap | 1 | Manipulated facial images |
+
+The classification task is binary:
+
+- **Authentic = 0**
+- **Manipulated = 1**
+
+## 4. Source-Pair Grouped Dataset Split
+
+The dataset was split at the source-pair level to reduce the risk of source-video leakage across train, validation, and test sets.
+
+| Split | Source Pairs | Videos | Extracted Frames |
+|---|---:|---:|---:|
+| Train | 31 | 310 | 3,100 |
+| Validation | 7 | 70 | 700 |
+| Test | 7 | 70 | 700 |
+| **Total** | **45** | **450** | **4,500** |
+
+Each source pair was assigned entirely to one split.
+
+The split was generated using seed 42.
+
+## 5. Category Distribution
+
+### Video Distribution
+
+| Category | Train | Validation | Test | Total |
+|---|---:|---:|---:|---:|
+| Original | 62 | 14 | 14 | 90 |
+| Deepfakes | 62 | 14 | 14 | 90 |
+| Face2Face | 62 | 14 | 14 | 90 |
+| FaceShifter | 62 | 14 | 14 | 90 |
+| FaceSwap | 62 | 14 | 14 | 90 |
+| **Total** | **310** | **70** | **70** | **450** |
+
+### Extracted Frame Distribution
+
+| Category | Train | Validation | Test | Total |
+|---|---:|---:|---:|---:|
+| Original | 620 | 140 | 140 | 900 |
+| Deepfakes | 620 | 140 | 140 | 900 |
+| Face2Face | 620 | 140 | 140 | 900 |
+| FaceShifter | 620 | 140 | 140 | 900 |
+| FaceSwap | 620 | 140 | 140 | 900 |
+| **Total** | **3,100** | **700** | **700** | **4,500** |
+
+## 6. Frame Extraction
+
+Ten uniformly sampled frames were extracted from each selected video.
+
+| Parameter | Value |
+|---|---|
+| Total videos processed | 450 |
+| Frames per video | 10 |
+| Total extracted images | 4,500 |
+| Failed extraction operations | 0 |
+
+The extracted frames were stored separately from the original video files.
+
+## 7. Dataset Integrity and Leakage Audits
+
+The following validations were completed:
+
+- Source-pair records were audited for overlap.
+- 90 source video IDs were checked for reuse between pairs.
+- Each connected component contained exactly one pair and two source IDs.
+- Source pairs were assigned entirely to one split.
+- Video-to-split mapping was validated.
+- Category distributions were checked across splits.
+- All 4,500 extracted images were checked for unique file presence.
+- All extracted images were successfully decoded during validation.
+- Each video was verified to contain exactly 10 extracted frames.
+- Binary labels were checked against the category definitions.
+- The standardized manifest was validated.
+
+### Audit Summary
+
+| Validation | Result |
+|---|---|
+| Source-pair overlap audit | Passed |
+| Source video reuse audit | Passed |
+| Split isolation audit | Passed |
+| Category distribution audit | Passed |
+| Image uniqueness audit | Passed |
+| Image decoding audit | Passed |
+| Frame-count audit | Passed |
+| Label validation | Passed |
+| Manifest validation | Passed |
+
+## 8. Standardized Dataset Manifest
+
+The standardized manifest contains 4,500 records and 8 columns.
+
+| Column | Description |
+|---|---|
+| image_path | Path to the extracted image |
+| video_name | Source video filename |
+| dataset | Dataset identifier |
+| category | Facial manipulation category |
+| label | Binary classification label |
+| split | Train, validation, or test |
+| source_group | Source-pair grouping identifier |
+| frame_index | Extracted frame index |
+
+The manifest supports reproducible dataset loading and split-aware model training.
+
+## 9. Dataset Storage
+
+The dataset artifacts are maintained in Google Drive.
+
+Root directory:
+
+```text
+/content/drive/MyDrive/DeepVerity_AI/datasets/FaceForensics++
+```
+
+Important directories:
+
+```text
+FaceForensics++/
+├── remote_videos_45pairs/
+├── remote_frames_10_per_video/
+├── remote_pair_group_split_seed42.csv
+├── remote_frame_manifest_standardized.csv
+├── remote_dataset_split_category_audit.csv
+├── remote_dataset_split_audit.csv
+└── remote_dataset_category_audit.csv
+```
+
+The 4,500 extracted images and original MP4 videos are not committed to the GitHub repository because of their size.
+
+## 10. Dataset Preparation Status
+
+**Status: Completed and validated.**
+
+The selected FaceForensics++ remote dataset subset has been downloaded, split, processed, standardized, and audited.
+
+This dataset preparation milestone establishes the foundation for the V1 custom CNN implementation and controlled experiments.
+
+---
+
+*Document maintained as part of the DeepVerity AI research workflow. This file will be updated when dataset configuration or validation procedures change.*
