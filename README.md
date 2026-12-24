@@ -153,3 +153,64 @@ DeepVerity-AI/
 │   └── experiment_results/
 │
 └── requirements
+The structure represents the planned organization. Directories will be added as implementation progresses.
+
+📊 Evaluation Metrics
+
+The framework is planned to evaluate detection performance using:
+
+Accuracy
+
+Precision
+
+Recall
+
+F1-score
+
+Confusion matrix
+
+Prediction confidence
+
+False-positive and false-negative analysis
+
+Reliability assessment metrics will be specified as the V3 methodology is finalized.
+
+🔬 Research Focus
+
+DeepVerity AI focuses on the following research themes:
+
+Still-image facial manipulation detection
+
+Deep learning-based image classification
+
+Robustness under image-quality changes
+
+Leakage-aware evaluation
+
+Prediction confidence analysis
+
+Prediction reliability assessment
+
+🚧 Project Status
+
+Current phase: Dataset preparation and validation completed; model implementation and controlled experiments are planned next.
+
+This repository is under active research and development. Experimental results and conclusions will be added after implementation and evaluation.
+
+👥 Team
+
+DeepVerity AI is being developed collaboratively.
+
+Team member profiles and contributions will be added as collaborators are finalized.
+
+📌 Disclaimer
+
+This project is intended for academic research and educational purposes. Detection predictions should not be treated as definitive proof that an image is authentic or manipulated.
+
+📜 License
+
+A license will be added once the project licensing decision is finalized.
+
+<p align="center">
+  <strong>DeepVerity AI — Towards More Reliable Facial Manipulation Detection</strong>
+</p>
