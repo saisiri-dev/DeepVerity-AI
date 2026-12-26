@@ -320,3 +320,54 @@ A license will be added once the project licensing decision is finalized.
 <p align="center">
   <strong>DeepVerity AI — Towards More Reliable Facial Manipulation Detection</strong>
 </p>
+
+## V1 Experimental Results
+
+### Experiment Status
+
+- V1 Custom CNN baseline and experiments E1–E8 completed.
+- Dataset: FaceForensics++ C23 prepared image dataset.
+- Total dataset images: 4,500.
+- Training images: 3,100.
+- Validation images: 700.
+- Testing images: 700.
+- Input resolution: 224 × 224 RGB.
+- Dataset splitting was performed using source groups to reduce leakage risk.
+- No source-group overlap was detected across the train, validation, and test splits.
+
+### Test Evaluation Summary
+
+The baseline model showed limited discriminative performance on the held-out test set.
+
+| Metric | Result |
+|---|---:|
+| Accuracy at selected threshold (0.82) | 0.2357 |
+| Balanced Accuracy | 0.4982 |
+| Recall | 0.0607 |
+| Specificity | 0.9357 |
+| ROC-AUC | 0.5187 |
+| Average Precision | 0.8090 |
+
+The dataset is imbalanced, with 20% authentic images and 80% manipulated images.
+Therefore, accuracy and average precision must be interpreted in the context of class distribution.
+
+### E1–E8 Experimental Findings
+
+- **E1 – Baseline:** The model did not demonstrate convincing discrimination between authentic and manipulated images.
+- **E2 – Training and Early Stopping:** The best validation checkpoint was selected at epoch 7; performance did not establish reliable discrimination.
+- **E3 – Compression and Resizing:** Image-quality changes affected the false-positive and false-negative balance, but did not demonstrate a convincing improvement in discrimination.
+- **E4 – Blur and Noise:** Strong blur reduced false negatives while increasing false positives. Noise showed limited effect.
+- **E5 – Augmentation:** Augmentation did not demonstrate a proven improvement in performance.
+- **E6 – Ablation Study:** Ablation results did not show convincing performance improvements.
+- **E7 – Error Analysis:** False negatives were a major error category. Per-manipulation and per-video analyses were exploratory.
+- **E8 – Confidence and Calibration Analysis:** No predictions met the selected confidence threshold of 0.90. Raw model scores were not established as calibrated probabilities.
+
+### Research Interpretation
+
+The completed V1 experiments do not establish that the custom CNN is a reliable facial manipulation detector.
+The results are treated as empirical findings rather than successful-performance claims.
+
+The V1 findings provide the basis for future comparison with ResNet18 and EfficientNet-B0 in V2, and for the separate prediction reliability assessment planned in V3.
+
+Detailed experimental results and interpretation are documented in:
+`DeepVerity_AI_V1_Results_Synthesis.md`
