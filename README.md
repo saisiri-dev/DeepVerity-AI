@@ -343,25 +343,29 @@ A license will be added once the project licensing decision is finalized.
 - Training images: 3,100.
 - Validation images: 700.
 - Testing images: 700.
-- Input resolution: 224 × 224 RGB.
+- Input resolution: 128 × 128 RGB.
 - Dataset splitting was performed using source groups to reduce leakage risk.
 - No source-group overlap was detected across the train, validation, and test splits.
 
 ### Test Evaluation Summary
 
-The baseline model showed limited discriminative performance on the held-out test set.
+The E1 baseline showed limited discriminative performance on the held-out test set. It was evaluated using both the validation-selected threshold (0.82) and the fixed threshold (0.50).
 
-| Metric | Result |
-|---|---:|
-| Accuracy at selected threshold (0.82) | 0.2357 |
-| Balanced Accuracy | 0.4982 |
-| Recall | 0.0607 |
-| Specificity | 0.9357 |
-| ROC-AUC | 0.5187 |
-| Average Precision | 0.8090 |
+| Metric | Selected threshold (0.82) | Fixed threshold (0.50) |
+|---|---:|---:|
+| Accuracy | 0.2357 | 0.8000 |
+| Balanced Accuracy | 0.4982 | 0.5000 |
+| Manipulated Recall | 0.0607 | 1.0000 |
+| Specificity | 0.9357 | 0.0000 |
+| ROC-AUC | 0.5187 | 0.5187 |
 
-The dataset is imbalanced, with 20% authentic images and 80% manipulated images.
-Therefore, accuracy and average precision must be interpreted in the context of class distribution.
+At the fixed threshold of 0.50, the model predicted every test image as manipulated. The resulting 80% accuracy reflects the dataset's class distribution rather than meaningful discrimination.
+
+At the selected threshold of 0.82, manipulated-image recall was very low (0.0607), while specificity was 0.9357. Balanced accuracy of approximately 0.50 and ROC-AUC of 0.5187 indicate near-chance discrimination.
+
+The test set contains 20% authentic images and 80% manipulated images. Average Precision (0.8090) must also be interpreted in the context of this class imbalance and does not, by itself, establish strong detector performance.
+
+**Conclusion:** E1 is a diagnostic baseline, not a reliable facial manipulation detector. Threshold adjustment alone did not resolve the underlying discrimination problem.
 
 ### E1–E8 Experimental Findings
 
