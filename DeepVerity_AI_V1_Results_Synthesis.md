@@ -3,267 +3,279 @@
 ## 1. Overview
 
 V1 evaluated a custom CNN for still-image facial manipulation detection
-using the FaceForensics++ C23 dataset.
+using the FaceForensics++ C23 prepared image dataset.
 
 The eight core experiments were:
-E1 Baseline, E2 Training Behaviour, E3 Compression and Resizing,
-E4 Blur and Noise, E5 Augmentation, E6 Ablation Study,
-E7 Error Analysis, and E8 Confidence Score Analysis.
 
-## 2. Dataset and Evaluation
+- E1 — Baseline Custom CNN
+- E2 — Training Behaviour
+- E3 — Compression and Resizing
+- E4 — Blur and Noise
+- E5 — Data Augmentation
+- E6 — CNN Ablation Study
+- E7 — Error Analysis
+- E8 — Confidence Score Analysis
 
-- Total images: 4,500
-- Training: 3,100 images
-- Validation: 700 images
-- Testing: 700 images
+The purpose of V1 was to establish a baseline detector and characterize
+its behavior under controlled experimental conditions. The results do
+not establish that the detector is reliable.
+
+## 2. Dataset and Evaluation Setup
+
+- Total prepared images: 4,500
+- Training images: 3,100
+- Validation images: 700
+- Test images: 700
 - Authentic class (label 0): 20%
 - Manipulated class (label 1): 80%
-- Test split: 140 authentic and 560 manipulated images
-- Split strategy: source-group separation to avoid source-group overlap
-- Baseline threshold: 0.82, selected on validation data
+- Test samples: 140 authentic and 560 manipulated
+- Split strategy: source-group-aware separation
+- Source-group overlap detected across splits: 0
+- Input resolution: 224 × 224 RGB
 - Random seed: 42
+- Baseline threshold: 0.82, selected using validation data
 
-## 3. E1 — Baseline
+The dataset is imbalanced. Accuracy and average precision must therefore
+be interpreted alongside balanced accuracy, recall, specificity, and
+ROC-AUC.
 
-At the validation-selected threshold of 0.82:
+## 3. E1 — Baseline Custom CNN
 
-- Test accuracy: 23.57%
-- Balanced accuracy: 49.82%
-- Recall: 6.07%
-- Specificity: 93.57%
-- FPR: 6.43%
-- FNR: 93.93%
-- ROC-AUC: 0.5187
-- TN: 131, FP: 9, FN: 526, TP: 34
+At the validation-selected threshold of 0.82, the held-out test results
+were:
 
-At threshold 0.50, the model predicted every test image as manipulated.
-Accuracy was 80%, but balanced accuracy was 50%, demonstrating the
-influence of class imbalance.
+| Metric | Result |
+|---|---:|
+| Accuracy | 0.235714 |
+| Balanced accuracy | 0.498214 |
+| Precision | 0.790698 |
+| Recall | 0.060714 |
+| F1-score | 0.112769 |
+| Specificity | 0.935714 |
+| False-positive rate | 0.064286 |
+| False-negative rate | 0.939286 |
+| ROC-AUC | 0.518724 |
+| Average precision | 0.809047 |
+| TN | 131 |
+| FP | 9 |
+| FN | 526 |
+| TP | 34 |
+
+At threshold 0.50, the model predicted all 700 test images as manipulated:
+
+- Accuracy: 80%
+- Balanced accuracy: 50%
+- Specificity: 0%
+- Recall: 100%
+
+The 80% accuracy at threshold 0.50 matches the majority-class
+proportion. It is not evidence of effective discrimination.
+
+**Finding:** The baseline did not demonstrate convincing separation
+between authentic and manipulated images.
 
 ## 4. E2 — Training Behaviour
 
 - Epochs run: 14
 - Epoch with lowest validation loss: 7
 - Early stopping: Yes
-- Train loss at best epoch: 0.511952
+- Training loss at best epoch: 0.511952
 - Validation loss at best epoch: 0.501002
-- Loss gap (validation minus training): -0.01095
+- Validation-minus-training loss gap: -0.010950
+- Accuracy gap at best epoch: 0.0
+- Final training loss: 0.505390
+- Final validation loss: 0.501300
 
-The observed training dynamics did not establish effective
-class discrimination.
+The small train-validation loss gap and equal accuracy values are
+descriptive indicators from a single run. They do not prove effective
+learning, rule out data issues, or establish generalization.
+
+**Finding:** The training behaviour did not establish useful
+discriminative performance.
 
 ## 5. E3 — Compression and Resizing
 
-JPEG compression at tested quality levels produced very small changes
-in classification metrics.
+The same validation-selected threshold of 0.82 was used to compare
+quality conditions on the test split.
 
-Stronger resizing changed the model's prediction behavior:
-- At resize scale 0.35, FNR was 86.07% and FPR was 14.29%.
-- At resize scale 0.25, FNR was 85.89% and FPR was 14.29%.
+| Condition | Accuracy | Balanced Accuracy | ROC-AUC | FN |
+|---|---:|---:|---:|---:|
+| Clean | 0.235714 | 0.498214 | 0.518724 | 526 |
+| JPEG quality 90 | 0.237143 | 0.499107 | 0.518916 | 525 |
+| JPEG quality 70 | 0.237143 | 0.499107 | 0.519005 | 525 |
+| JPEG quality 50 | 0.237143 | 0.499107 | 0.519675 | 525 |
+| JPEG quality 30 | 0.235714 | 0.498214 | 0.519037 | 526 |
+| Resize ×0.75 | 0.237143 | 0.499107 | 0.518489 | 525 |
+| Resize ×0.50 | 0.238571 | 0.500000 | 0.516148 | 524 |
+| Resize ×0.35 | 0.282857 | 0.498214 | 0.512143 | 482 |
+| Resize ×0.25 | 0.284286 | 0.499107 | 0.510829 | 481 |
 
-These changes did not establish improved discrimination.
-Balanced accuracy remained approximately 0.50 and ROC-AUC remained
-near 0.51.
+**Finding:** The evaluated compression and resizing conditions changed
+some threshold-dependent error counts, but balanced accuracy and ROC-AUC
+remained close to chance-level. These results do not demonstrate
+improved discrimination.
 
 ## 6. E4 — Blur and Noise
 
-Mild blur and tested noise conditions caused very small metric changes.
+| Condition | Accuracy | Balanced Accuracy | ROC-AUC | FN |
+|---|---:|---:|---:|---:|
+| Clean | 0.235714 | 0.498214 | 0.518724 | 526 |
+| Blur sigma 0.5 | 0.237143 | 0.499107 | 0.519407 | 525 |
+| Blur sigma 1 | 0.237143 | 0.499107 | 0.517194 | 525 |
+| Blur sigma 2 | 0.284286 | 0.499107 | 0.511263 | 481 |
+| Blur sigma 3 | 0.308571 | 0.498214 | 0.512015 | 458 |
+| Noise std 5 | 0.237143 | 0.499107 | 0.519630 | 525 |
+| Noise std 10 | 0.237143 | 0.499107 | 0.519643 | 525 |
+| Noise std 20 | 0.237143 | 0.499107 | 0.519133 | 525 |
+| Noise std 30 | 0.237143 | 0.499107 | 0.518418 | 525 |
 
-Stronger blur changed the classification behavior:
-- Blur sigma 2: FNR 85.89%, FPR 14.29%.
-- Blur sigma 3: FNR 81.79%, FPR 18.57%.
+**Finding:** Stronger blur shifted the false-negative and false-positive
+balance at the fixed threshold. Noise produced limited metric changes.
+Balanced accuracy and ROC-AUC remained near chance-level.
 
-The lower FNR was accompanied by higher FPR. This is a change in
-operating behavior, not evidence of better overall discrimination.
-ROC-AUC remained close to 0.51.
+## 7. E5 — Data Augmentation
 
-## 7. E5 — Augmentation
+The standard augmentation model results on the test split were:
 
-The standard augmentation variant achieved 80% test accuracy,
-but predicted every test image as manipulated.
+| Metric | Result |
+|---|---:|
+| Accuracy | 0.800000 |
+| Balanced accuracy | 0.500000 |
+| Precision | 0.800000 |
+| Recall | 1.000000 |
+| F1-score | 0.888889 |
+| Specificity | 0.000000 |
+| FPR | 1.000000 |
+| FNR | 0.000000 |
+| ROC-AUC | 0.505638 |
+| TN | 0 |
+| FP | 140 |
+| FN | 0 |
+| TP | 560 |
 
-- Balanced accuracy: 0.50
-- Recall: 100%
-- Specificity: 0%
-- ROC-AUC: 0.505638
+The augmentation model predicted every test image as manipulated at
+threshold 0.50.
 
-Accuracy alone is therefore misleading in this imbalanced test set.
-The results do not demonstrate improved class discrimination.
+**Finding:** The observed 80% accuracy is explained by the majority
+class. The experiment did not demonstrate improved discrimination
+through the tested augmentation setup.
 
-## 8. E6 — Ablation Study
+## 8. E6 — CNN Ablation Study
 
-The evaluated variants were:
-- Full model
-- No batch normalization
-- No dropout
-- Average pooling
+Test results at each variant's validation-selected threshold:
 
-The no-batch-normalization variant had:
-- Accuracy: 45.86%
-- Balanced accuracy: 50.36%
-- ROC-AUC: 0.505555
+| Variant | Threshold | Accuracy | Balanced Accuracy | ROC-AUC | FPR | FNR |
+|---|---:|---:|---:|---:|---:|---:|
+| Full model | 0.82 | 0.235714 | 0.498214 | 0.518724 | 0.064286 | 0.939286 |
+| No BatchNorm | 0.80 | 0.458571 | 0.503571 | 0.505555 | 0.421429 | 0.571429 |
+| No Dropout | 0.78 | 0.795714 | 0.500000 | 0.508591 | 0.992857 | 0.007143 |
+| Average pooling | 0.78 | 0.800000 | 0.500000 | 0.490223 | 1.000000 | 0.000000 |
 
-The no-dropout variant had:
-- Accuracy: 79.57%
-- Balanced accuracy: 50.00%
-- ROC-AUC: 0.508591
+The variants altered the prediction balance, but balanced accuracy and
+ROC-AUC remained approximately chance-level.
 
-The average-pooling variant had:
-- Accuracy: 80.00%
-- Balanced accuracy: 50.00%
-- ROC-AUC: 0.490223
-
-No ablation variant demonstrated convincing discrimination above
-the approximately chance-level balanced accuracy and ROC-AUC observed
-in this evaluation.
+**Finding:** The tested ablations did not establish a convincing
+improvement in discriminative performance.
 
 ## 9. E7 — Error Analysis
 
-At the baseline threshold:
+At the baseline validation-selected threshold of 0.82:
+
 - False positives: 9
 - False negatives: 526
-- FPR: 6.43%
-- FNR: 93.93%
+- Test samples: 700
+- False-positive rate: 6.43%
+- False-negative rate: 93.93%
 
-Manipulated-image error rates by method:
-- Deepfakes: 93.57%
-- Face2Face: 95.00%
-- FaceShifter: 93.57%
-- FaceSwap: 93.57%
+Manipulated-image false-negative rates by method:
 
-The error galleries and confusion matrix demonstrate that the model
-missed manipulated images across the evaluated methods.
+| Manipulation method | Samples | False negatives | FN rate |
+|---|---:|---:|---:|
+| Deepfakes | 140 | 131 | 93.57% |
+| Face2Face | 140 | 133 | 95.00% |
+| FaceShifter | 140 | 131 | 93.57% |
+| FaceSwap | 140 | 131 | 93.57% |
 
-Condition changes such as stronger resizing and blur altered error
-rates, but did not establish reliable detection.
+The method-level groups are exploratory and rates may be unstable
+because of the group sizes. No explanation is inferred for individual
+errors.
+
+**Finding:** False negatives were the dominant error category in this
+baseline evaluation.
 
 ## 10. E8 — Confidence Score Analysis
 
-- Threshold: 0.82
-- Confident threshold: 0.90
+The saved raw score summary at threshold 0.82 was:
+
+| Outcome | Count | Mean score | Median score |
+|---|---:|---:|---:|
+| FN | 526 | 0.196461 | 0.194342 |
+| FP | 9 | 0.824326 | 0.824363 |
+| TN | 131 | 0.197071 | 0.194666 |
+| TP | 34 | 0.823796 | 0.824172 |
+
+Confidence summary:
+
+- Confidence threshold examined: 0.90
+- Predictions meeting that threshold: 0
+- Confident errors: 0
+- Correct predictions: 165
+- Incorrect predictions: 535
 - Mean confidence for correct predictions: 0.326214
 - Mean confidence for incorrect predictions: 0.207023
-- Confident predictions: 0
-- Confident errors: 0
-- Raw-score Brier score (descriptive): 0.159984
-- Raw-score ECE (descriptive): 0.002040
+- Descriptive Brier score on raw scores: 0.159984
+- Descriptive ECE on raw scores: 0.002040
 
-Raw sigmoid scores were not calibrated probabilities. No calibrator
-was fitted. ECE depends on binning and sample size and must not be
-interpreted as proof of good calibration.
+The raw sigmoid outputs were not calibrated probabilities. No
+calibrator was fitted. ECE is dependent on binning and sample size,
+and the descriptive value must not be interpreted as proof of good
+calibration.
 
-The score distributions showed similar scores among correct and
-incorrect predictions within the predicted outcome groups.
+**Finding:** This analysis did not establish a useful or validated
+prediction-reliability assessment component.
 
-## 11. Overall Findings
+## 11. Overall V1 Interpretation
 
-The V1 Custom CNN did not demonstrate reliable still-image facial
-manipulation detection on the evaluated test split.
+Across the eight experiments, the Custom CNN did not demonstrate
+convincing discrimination between authentic and manipulated images
+on the evaluated held-out test split.
 
-The 80% test accuracy observed at threshold 0.50 and in some
-experimental variants resulted from predicting all or nearly all
-samples as manipulated. Balanced accuracy and ROC-AUC remained
-approximately chance-level.
+Several experiments showed shifts in threshold-dependent prediction
+counts. However, balanced accuracy and ROC-AUC generally remained
+near chance-level. High accuracy in some variants was associated with
+majority-class prediction behavior.
 
-Controlled image degradation altered prediction behavior, but
-these changes did not establish improved discrimination.
-
-The confidence analysis did not establish useful prediction
-reliability. These findings indicate that a stronger detector and
-further controlled evaluation are needed before developing or
-claiming an effective prediction-reliability estimator.
+The V1 results are therefore documented as empirical baseline findings,
+including negative findings. They do not establish an effective detector
+or a successful reliability estimator.
 
 ## 12. Limitations
 
-- The reported evaluation uses one seed (42).
-- The test dataset is class-imbalanced.
-- Metrics are based on one test split.
-- Small changes in condition-specific metrics may be unstable.
-- Raw sigmoid scores were not calibrated.
-- The detector's discrimination was weak, limiting conclusions about
-  downstream reliability estimation.
+- Results are based on one prepared dataset subset and one held-out split.
+- The reported training experiments use seed 42; multi-seed variability
+  has not been established.
+- The dataset has an 80% manipulated / 20% authentic class imbalance.
+- Threshold-dependent metrics are sensitive to the selected threshold.
+- Raw sigmoid scores were not calibrated probabilities.
+- Confidence and error analyses are descriptive.
+- Method-level error groups are exploratory.
+- Near-chance balanced accuracy and ROC-AUC limit claims about detector
+  effectiveness.
+- The experiments do not establish generalization to external datasets
+  or real-world image distributions.
 
 ## 13. Next Research Direction
 
-V2 will compare the Custom CNN against ResNet18 and EfficientNet-B0
-under a controlled and comparable evaluation setup.
+### V2 — Architecture Comparison
 
-V3 will investigate a separate prediction-error-risk/reliability
-estimator only after a detector with meaningful discriminative
-performance is established.
+V2 will compare the Custom CNN with ResNet18 and EfficientNet-B0 under
+a documented and controlled evaluation setup. The V1 baseline will
+serve as a reference point, not as a successful detector.
 
----
+### V3 — Prediction Reliability Assessment
 
-## Dataset Integrity Audit — Corrected Manifest (2026-12-26)
-
-### Corrected Manifest Comparison
-
-The original manifest (`manifest.csv`) was compared record-by-record with
-the corrected manifest (`manifest_corrected.csv`).
-
-- Both manifests contain 4,500 rows.
-- Image paths are identical in the same row order.
-- All non-ID fields are identical, including labels, label names, methods,
-  video IDs, group IDs, split assignments, frame indices, quality values,
-  and dataset identifiers.
-- The original manifest contains 2,606 unique sample IDs.
-- The corrected manifest contains 4,500 unique sample IDs.
-- The corrected manifest resolves the sample-ID uniqueness issue without
-  changing image paths or other metadata.
-
-### Duplicate Record Audit
-
-The corrected manifest was checked for duplicate identifiers and records:
-
-| Validation | Result |
-|---|---:|
-| Total manifest rows | 4,500 |
-| Duplicate sample IDs | 0 |
-| Duplicate image paths | 0 |
-| Duplicate records by (split, video_id, method, frame_index) | 0 |
-| Duplicate groups by (split, group_id, method, frame_index) | 638 |
-
-The 638 group-key duplicate groups each contain exactly two records.
-Every pair has two distinct video IDs, sample IDs, and image paths.
-The records correspond to directional video pairs such as
-`Deepfakes__035_036` and `Deepfakes__036_035`, which share the source
-group ID `035_036`.
-
-These are distinct paired-video records rather than duplicate image paths.
-No records were removed.
-
-### Split Isolation and File Availability
-
-| Validation | Result |
-|---|---:|
-| Unique source groups | 45 |
-| Source groups appearing in multiple splits | 0 |
-| Training images | 3,100 |
-| Validation images | 700 |
-| Test images | 700 |
-| Existing image files | 4,500 |
-| Missing image files | 0 |
-
-### Class Distribution
-
-| Split | Authentic (0) | Manipulated (1) | Total |
-|---|---:|---:|---:|
-| Train | 620 | 2,480 | 3,100 |
-| Validation | 140 | 560 | 700 |
-| Test | 140 | 560 | 700 |
-| Total | 900 | 3,600 | 4,500 |
-
-All splits retain the 20% authentic and 80% manipulated class distribution.
-
-### Audit Conclusion
-
-The corrected manifest passed the checks for sample-ID uniqueness,
-image-path uniqueness, video-frame record uniqueness, source-group
-split isolation, and image-path existence.
-
-The repeated group-key records were explained by distinct directional
-video records within the same source-pair group. These findings support
-the integrity of the specific checks performed; they do not establish
-the absence of every possible form of dataset bias or leakage.
-
-All checks were performed read-only. No dataset files or records were modified.
+V3 will investigate a separate estimator of prediction-error risk.
+Reliability-related claims will require an explicit methodology,
+appropriate target definition, validation, and evaluation. The current
+V1 confidence analysis alone is not sufficient to establish this
+component.

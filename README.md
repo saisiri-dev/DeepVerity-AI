@@ -213,8 +213,6 @@ DeepVerity-AI/
 The repository currently contains the project overview, Colab master notebook,
 dataset preparation documentation, and the V1 experimental results synthesis report.
 
-**Notebook note:** The filename `00_Colab_Master_Notebook_20_Cells.ipynb` refers to its original 20-step guided workflow. The notebook currently contains 200 cells, including supplementary research and dataset-validation cells.
-
 ### Planned Organization
 
 The following structure represents the intended organization as the project evolves:
@@ -277,43 +275,45 @@ DeepVerity AI focuses on the following research themes:
 
 **Current Phase: V1 Experimental Results Analysis and Documentation Completed**
 
-### Completed
+### V1 — Completed
 
-- Dataset preparation and manifest validation.
-- Image path integrity verification.
+- Dataset preparation and manifest integrity validation.
 - Source-group-aware train, validation, and test split verification.
-- Cross-split leakage validation.
+- Cross-split source-group overlap audit.
 - Custom CNN implementation and architecture validation.
-- Model parameter count verification.
-- Model forward-pass validation.
-- E1 training configuration audit.
-- Checkpoint and output-directory safety audit.
-- Identification of duplicate sample IDs in the original manifest.
-- Creation and read-back validation of a corrected manifest copy.
-- Validation of corrected manifest compatibility with `load_manifest()`.
-- `FaceDataset` compatibility checks for train, validation, and test splits.
-- `build_loaders()` compatibility checks for all three splits.
-- First-batch tensor shape and label checks for train, validation, and test loaders.
+- Model parameter count and forward-pass validation.
+- Corrected manifest read-back and DataLoader compatibility checks.
 - E1 baseline training and evaluation.
-- Completion of the eight V1 core experiments (E1–E8).
-- Evaluation of classification metrics and prediction behavior.
-- False-positive, false-negative, and confidence-score analyses.
-- V1 experimental results synthesis and documentation.
-- README documentation of V1 experimental findings.
+- Completion of all eight core experiments (E1–E8).
+- Controlled compression, resizing, blur, noise, and augmentation experiments.
+- CNN ablation analysis.
+- False-positive and false-negative analysis.
+- Raw confidence-score analysis.
+- V1 results synthesis and documentation.
 
-### In Progress / Pending
+### V1 Research Outcome
 
-- Further documentation refinement and repository organization.
-- V2 comparison of Custom CNN, ResNet18, and EfficientNet-B0.
-- V3 development of the separate prediction reliability assessment component.
-- Future research improvements based on the V1 findings.
+The V1 Custom CNN did not demonstrate convincing discrimination between authentic and manipulated images on the held-out test split.
 
-The corrected manifest has been tested in memory through the existing loader functions. The original manifest remains unchanged.
+At the validation-selected threshold of 0.82, the baseline achieved:
 
-The V1 experiments did not establish the Custom CNN as a reliable facial manipulation detector.
-The reported findings are empirical and are not presented as successful-performance claims.
+- Accuracy: 23.57%
+- Balanced accuracy: 49.82%
+- Recall: 6.07%
+- Specificity: 93.57%
+- ROC-AUC: 0.5187
 
-The project remains under active research and development.
+At a fixed threshold of 0.50, the baseline predicted every test sample as manipulated, yielding 80% accuracy but 50% balanced accuracy. This demonstrates why accuracy must be interpreted in the context of the class imbalance.
+
+The experiments are documented as empirical findings. Completion of V1 does not imply successful or reliable detection.
+
+### Next Phases
+
+- **V2:** Compare the Custom CNN with ResNet18 and EfficientNet-B0.
+- **V3:** Develop and evaluate a separate prediction-error-risk/reliability estimator.
+
+Detailed experiment-level findings are documented in
+`DeepVerity_AI_V1_Results_Synthesis.md`.
 
 ## 👥 Team
 
