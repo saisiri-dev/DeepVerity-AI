@@ -213,6 +213,8 @@ DeepVerity-AI/
 The repository currently contains the project overview, Colab master notebook,
 dataset preparation documentation, and the V1 experimental results synthesis report.
 
+**Notebook note:** The filename `00_Colab_Master_Notebook_20_Cells.ipynb` refers to its original 20-step guided workflow. The notebook currently contains 200 cells, including supplementary research and dataset-validation cells.
+
 ### Planned Organization
 
 The following structure represents the intended organization as the project evolves:
