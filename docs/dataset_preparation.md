@@ -19,9 +19,9 @@ The remote dataset subset was prepared to support still-image facial manipulatio
 | Categories | 5 |
 | Frames per video | 10 |
 | Total extracted frames | 4,500 |
-| Train split | 70% of source pairs |
-| Validation split | 15% of source pairs |
-| Test split | 15% of source pairs |
+| Target train split | Approximately 70% of source pairs |
+| Target validation split | Approximately 15% of source pairs |
+| Target test split | Approximately 15% of source pairs |
 | Split seed | 42 |
 
 ## 3. Dataset Categories
@@ -43,7 +43,7 @@ The classification task is binary:
 
 ## 4. Source-Pair Grouped Dataset Split
 
-The dataset was split at the source-pair level to reduce the risk of source-video leakage across train, validation, and test sets.
+The dataset was split at the source-pair level to reduce the risk of source-video leakage across train, validation, and test sets. The target allocation was approximately 70%/15%/15%; because source pairs were assigned as whole groups, the realized allocation was 31/45 (68.89%) for training, 7/45 (15.56%) for validation, and 7/45 (15.56%) for testing.
 
 | Split | Source Pairs | Videos | Extracted Frames |
 |---|---:|---:|---:|
