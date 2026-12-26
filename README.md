@@ -140,17 +140,18 @@ The prepared image dataset and manifest are maintained separately in Google Driv
 V1 contains exactly eight core experiments:
 
 | **Experiment** | **Name** | **Purpose** | **Status** |
-| -------------- | ------------------------------------------- | -------------------------------------------- | -------------------- |
-| E1 | Baseline Custom CNN Performance | Establish baseline detection performance | Pending GPU training |
-| E2 | Training Behaviour and Overfitting Analysis | Analyze convergence and overfitting | Pending E1 |
-| E3 | Compression and Resizing Robustness | Evaluate compression and resizing effects | Pending E1 |
-| E4 | Blur and Noise Robustness | Evaluate blur and noise effects | Pending E1 |
-| E5 | Data Augmentation Impact | Study augmentation effects on generalization | Pending |
-| E6 | CNN Ablation Study | Examine selected architectural components | Pending |
-| E7 | False-Positive and False-Negative Analysis | Analyze classification errors | Pending E1 |
-| E8 | Confidence Score Analysis | Study raw confidence score behavior | Pending E1 |
+| -------------- | -------- | ----------- | ---------- |
+| E1 | Baseline Custom CNN Performance | Establish baseline detection performance | Completed |
+| E2 | Training Behaviour and Overfitting Analysis | Analyze convergence and overfitting | Completed |
+| E3 | Compression and Resizing Robustness | Evaluate compression and resizing effects | Completed |
+| E4 | Blur and Noise Robustness | Evaluate blur and noise effects | Completed |
+| E5 | Data Augmentation Impact | Study augmentation effects on generalization | Completed |
+| E6 | CNN Ablation Study | Examine selected architectural components | Completed |
+| E7 | False-Positive and False-Negative Analysis | Analyze classification errors | Completed |
+| E8 | Confidence Score Analysis | Study raw confidence score behavior | Completed |
 
-All experiment hypotheses are expectations to be tested and are not treated as results.
+All eight core experiments have been conducted and their findings are documented in the V1 results synthesis report.
+Completion of the experiments does not imply that the model achieved reliable detection performance.
 
 ### E1 — Baseline Custom CNN Configuration
 
@@ -179,7 +180,7 @@ The E1 baseline establishes the reference model for the V1 experimental framewor
 | Random seed | 42 |
 | Threshold selection | Validation balanced accuracy |
 
-The held-out test split will be evaluated using the selected validation threshold. A fixed threshold of 0.5 will also be used for comparison.
+The held-out test split was evaluated using the threshold selected on the validation set, with a fixed threshold of 0.5 also used for comparison. The V1 evaluation did not establish convincing discriminative performance for the Custom CNN.
 
 ## 🛠️ Technology Stack
 
@@ -197,24 +198,32 @@ The held-out test split will be evaluated using the selected validation threshol
 
 ## 📁 Repository Structure
 
+### Current GitHub Repository
+
 ```text
 DeepVerity-AI/
-│
 ├── README.md
-│
+├── DeepVerity_AI_V1_Results_Synthesis.md
 ├── 00_Colab_Master_Notebook_20_Cells.ipynb
-│
 ├── docs/
-│   ├── project_overview.md
-│   ├── research_roadmap.md
-│   └── experiment_protocol.md
-│
+│   └── dataset_preparation.md
+└── .gitignore
+```
+
+The repository currently contains the project overview, Colab master notebook,
+dataset preparation documentation, and the V1 experimental results synthesis report.
+
+### Planned Organization
+
+The following structure represents the intended organization as the project evolves:
+
+```text
+DeepVerity-AI/
 ├── src/
 │   ├── data/
 │   ├── models/
 │   ├── training/
 │   └── evaluation/
-│
 ├── experiments/
 │   ├── E1/
 │   ├── E2/
@@ -224,15 +233,12 @@ DeepVerity-AI/
 │   ├── E6/
 │   ├── E7/
 │   └── E8/
-│
-├── reports/
-│   ├── dataset_audits/
-│   └── experiment_results/
-│
-└── requirements.txt
+└── reports/
+    ├── dataset_audits/
+    └── experiment_results/
 ```
 
-The structure represents the planned organization. Directories and files will be added as implementation progresses.
+These directories are planned and are not represented as existing repository contents.
 
 ## 📊 Evaluation Metrics
 
@@ -267,7 +273,7 @@ DeepVerity AI focuses on the following research themes:
 
 ## 🚧 Project Status
 
-**Current Phase: V1 Implementation and Pre-Training Validation**
+**Current Phase: V1 Experimental Results Analysis and Documentation Completed**
 
 ### Completed
 
@@ -286,22 +292,26 @@ DeepVerity AI focuses on the following research themes:
 - `FaceDataset` compatibility checks for train, validation, and test splits.
 - `build_loaders()` compatibility checks for all three splits.
 - First-batch tensor shape and label checks for train, validation, and test loaders.
+- E1 baseline training and evaluation.
+- Completion of the eight V1 core experiments (E1–E8).
+- Evaluation of classification metrics and prediction behavior.
+- False-positive, false-negative, and confidence-score analyses.
+- V1 experimental results synthesis and documentation.
+- README documentation of V1 experimental findings.
 
 ### In Progress / Pending
 
-- Safe integration of the corrected manifest into the main experiment pipeline.
-- E1 baseline training and evaluation.
-- E2–E8 controlled experiments.
-- Experiment metrics, plots, and research analysis.
-- Final conclusions and documentation.
-
-**Current training status:** E1 real research training has not started. The current Google Colab runtime is CPU-only because the T4 GPU usage limit has been reached. GPU-based E1 training is pending GPU availability.
-
-No synthetic smoke-test outputs are reported as research results.
+- Further documentation refinement and repository organization.
+- V2 comparison of Custom CNN, ResNet18, and EfficientNet-B0.
+- V3 development of the separate prediction reliability assessment component.
+- Future research improvements based on the V1 findings.
 
 The corrected manifest has been tested in memory through the existing loader functions. The original manifest remains unchanged.
 
-This repository is under active research and development. Experimental results and conclusions will be added after implementation and evaluation.
+The V1 experiments did not establish the Custom CNN as a reliable facial manipulation detector.
+The reported findings are empirical and are not presented as successful-performance claims.
+
+The project remains under active research and development.
 
 ## 👥 Team
 
