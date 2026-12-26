@@ -191,3 +191,79 @@ under a controlled and comparable evaluation setup.
 V3 will investigate a separate prediction-error-risk/reliability
 estimator only after a detector with meaningful discriminative
 performance is established.
+
+---
+
+## Dataset Integrity Audit — Corrected Manifest (2026-12-26)
+
+### Corrected Manifest Comparison
+
+The original manifest (`manifest.csv`) was compared record-by-record with
+the corrected manifest (`manifest_corrected.csv`).
+
+- Both manifests contain 4,500 rows.
+- Image paths are identical in the same row order.
+- All non-ID fields are identical, including labels, label names, methods,
+  video IDs, group IDs, split assignments, frame indices, quality values,
+  and dataset identifiers.
+- The original manifest contains 2,606 unique sample IDs.
+- The corrected manifest contains 4,500 unique sample IDs.
+- The corrected manifest resolves the sample-ID uniqueness issue without
+  changing image paths or other metadata.
+
+### Duplicate Record Audit
+
+The corrected manifest was checked for duplicate identifiers and records:
+
+| Validation | Result |
+|---|---:|
+| Total manifest rows | 4,500 |
+| Duplicate sample IDs | 0 |
+| Duplicate image paths | 0 |
+| Duplicate records by (split, video_id, method, frame_index) | 0 |
+| Duplicate groups by (split, group_id, method, frame_index) | 638 |
+
+The 638 group-key duplicate groups each contain exactly two records.
+Every pair has two distinct video IDs, sample IDs, and image paths.
+The records correspond to directional video pairs such as
+`Deepfakes__035_036` and `Deepfakes__036_035`, which share the source
+group ID `035_036`.
+
+These are distinct paired-video records rather than duplicate image paths.
+No records were removed.
+
+### Split Isolation and File Availability
+
+| Validation | Result |
+|---|---:|
+| Unique source groups | 45 |
+| Source groups appearing in multiple splits | 0 |
+| Training images | 3,100 |
+| Validation images | 700 |
+| Test images | 700 |
+| Existing image files | 4,500 |
+| Missing image files | 0 |
+
+### Class Distribution
+
+| Split | Authentic (0) | Manipulated (1) | Total |
+|---|---:|---:|---:|
+| Train | 620 | 2,480 | 3,100 |
+| Validation | 140 | 560 | 700 |
+| Test | 140 | 560 | 700 |
+| Total | 900 | 3,600 | 4,500 |
+
+All splits retain the 20% authentic and 80% manipulated class distribution.
+
+### Audit Conclusion
+
+The corrected manifest passed the checks for sample-ID uniqueness,
+image-path uniqueness, video-frame record uniqueness, source-group
+split isolation, and image-path existence.
+
+The repeated group-key records were explained by distinct directional
+video records within the same source-pair group. These findings support
+the integrity of the specific checks performed; they do not establish
+the absence of every possible form of dataset bias or leakage.
+
+All checks were performed read-only. No dataset files or records were modified.

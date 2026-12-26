@@ -383,3 +383,31 @@ The V1 findings provide the basis for future comparison with ResNet18 and Effici
 
 Detailed experimental results and interpretation are documented in:
 `DeepVerity_AI_V1_Results_Synthesis.md`
+
+---
+
+## Dataset Integrity Audit — Corrected Manifest (2026-12-26)
+
+The corrected FaceForensics++ C23 prepared manifest was audited for
+identifier uniqueness, duplicate records, source-group split leakage,
+and image-file availability.
+
+- **Dataset size:** 4,500 images (3,100 train, 700 validation, 700 test).
+- **Sample IDs:** 4,500 unique IDs in the corrected manifest.
+- **Image paths:** 4,500 unique paths; no missing files.
+- **Video-frame duplicates:** None found using
+  `(split, video_id, method, frame_index)`.
+- **Source-group split leakage:** None detected across 45 source groups.
+- **Class distribution:** 900 authentic (label 0) and 3,600 manipulated
+  (label 1), consistently distributed across the splits.
+
+The 638 repeated group-key groups each consist of two distinct
+directional video records with distinct video IDs, sample IDs, and image
+paths. They are not duplicate image paths and were retained.
+
+The original and corrected manifests were identical in row order and
+all non-ID metadata. The corrected manifest resolves the sample-ID
+uniqueness issue.
+
+These results describe the integrity checks performed; they do not
+prove the absence of every possible dataset bias or leakage source.
