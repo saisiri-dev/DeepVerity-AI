@@ -1,0 +1,38 @@
+{
+    "project": "DeepVerity AI",
+    "phase": "V2 Architecture Comparison",
+    "seed": 42,
+    "image_size": 128,
+    "batch_size": 16,
+    "epochs": 10,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "loss_function": "Weighted CrossEntropyLoss",
+    "class_weights": {
+        "Authentic_0": 2.5,
+        "Manipulated_1": 0.625
+    },
+    "models": [
+        "Custom CNN",
+        "ResNet18",
+        "EfficientNet-B0"
+    ],
+    "evaluation_metrics": [
+        "Accuracy",
+        "Balanced Accuracy",
+        "Precision",
+        "Recall",
+        "F1 Score",
+        "ROC-AUC",
+        "Confusion Matrix",
+        "Training Time",
+        "Parameter Count"
+    ],
+    "dataset_split": {
+        "training_images": 3100,
+        "validation_images": 700,
+        "testing_images": 700
+    },
+    "device": "cpu"
+}

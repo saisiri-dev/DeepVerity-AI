@@ -273,7 +273,7 @@ DeepVerity AI focuses on the following research themes:
 
 ## 🚧 Project Status
 
-**Current Phase: V1 Experimental Results Analysis and Documentation Completed**
+**Current Phase: V2 Architecture Comparison Completed — V3 Prediction Reliability Assessment Next**
 
 ### V1 — Completed
 
@@ -309,8 +309,8 @@ The experiments are documented as empirical findings. Completion of V1 does not 
 
 ### Next Phases
 
-- **V2:** Compare the Custom CNN with ResNet18 and EfficientNet-B0.
-- **V3:** Develop and evaluate a separate prediction-error-risk/reliability estimator.
+- **V2:** Architecture comparison completed. All three models exhibited majority-class prediction collapse; findings and limitations are documented.
+- **V3:** Develop and evaluate a separate prediction-error-risk/reliability estimator using controlled image-quality variations.
 
 Detailed experiment-level findings are documented in
 `DeepVerity_AI_V1_Results_Synthesis.md`.
@@ -343,29 +343,25 @@ A license will be added once the project licensing decision is finalized.
 - Training images: 3,100.
 - Validation images: 700.
 - Testing images: 700.
-- Input resolution: 128 × 128 RGB.
+- Input resolution: 224 × 224 RGB.
 - Dataset splitting was performed using source groups to reduce leakage risk.
 - No source-group overlap was detected across the train, validation, and test splits.
 
 ### Test Evaluation Summary
 
-The E1 baseline showed limited discriminative performance on the held-out test set. It was evaluated using both the validation-selected threshold (0.82) and the fixed threshold (0.50).
+The baseline model showed limited discriminative performance on the held-out test set.
 
-| Metric | Selected threshold (0.82) | Fixed threshold (0.50) |
-|---|---:|---:|
-| Accuracy | 0.2357 | 0.8000 |
-| Balanced Accuracy | 0.4982 | 0.5000 |
-| Manipulated Recall | 0.0607 | 1.0000 |
-| Specificity | 0.9357 | 0.0000 |
-| ROC-AUC | 0.5187 | 0.5187 |
+| Metric | Result |
+|---|---:|
+| Accuracy at selected threshold (0.82) | 0.2357 |
+| Balanced Accuracy | 0.4982 |
+| Recall | 0.0607 |
+| Specificity | 0.9357 |
+| ROC-AUC | 0.5187 |
+| Average Precision | 0.8090 |
 
-At the fixed threshold of 0.50, the model predicted every test image as manipulated. The resulting 80% accuracy reflects the dataset's class distribution rather than meaningful discrimination.
-
-At the selected threshold of 0.82, manipulated-image recall was very low (0.0607), while specificity was 0.9357. Balanced accuracy of approximately 0.50 and ROC-AUC of 0.5187 indicate near-chance discrimination.
-
-The test set contains 20% authentic images and 80% manipulated images. Average Precision (0.8090) must also be interpreted in the context of this class imbalance and does not, by itself, establish strong detector performance.
-
-**Conclusion:** E1 is a diagnostic baseline, not a reliable facial manipulation detector. Threshold adjustment alone did not resolve the underlying discrimination problem.
+The dataset is imbalanced, with 20% authentic images and 80% manipulated images.
+Therefore, accuracy and average precision must be interpreted in the context of class distribution.
 
 ### E1–E8 Experimental Findings
 
@@ -415,3 +411,159 @@ uniqueness issue.
 
 These results describe the integrity checks performed; they do not
 prove the absence of every possible dataset bias or leakage source.
+
+---
+
+## Additional Dataset Integrity Verification — 2026-12-27
+
+A further integrity verification was performed on the prepared
+FaceForensics++ C23 manifest at `prepared/ffpp_c23/manifest.csv`.
+
+### Record Uniqueness and File Integrity
+
+| Validation | Result |
+|---|---:|
+| Total manifest records | 4,500 |
+| Unique video IDs | 450 |
+| Duplicate `(video_id, frame_index)` records | 0 |
+| Duplicate sample IDs | 0 |
+| Missing image files | 0 |
+| Unreadable image files | 0 |
+| File integrity check | PASS |
+
+### Method and Label Consistency
+
+The expected binary label mapping was validated:
+
+| Method | Label | Class |
+|---|---:|---|
+| original | 0 | Authentic |
+| Deepfakes | 1 | Manipulated |
+| Face2Face | 1 | Manipulated |
+| FaceShifter | 1 | Manipulated |
+| FaceSwap | 1 | Manipulated |
+
+Each method contains 900 records. The dataset contains 900 authentic
+images and 3,600 manipulated images.
+
+### Split-Level Label Distribution
+
+| Split | Authentic | Manipulated | Total |
+|---|---:|---:|---:|
+| Training | 620 | 2,480 | 3,100 |
+| Validation | 140 | 560 | 700 |
+| Test | 140 | 560 | 700 |
+| **Total** | **900** | **3,600** | **4,500** |
+
+The method-label mapping and split-label consistency checks passed.
+
+Together with the previously performed source-group split audit, these
+checks support the integrity of the prepared dataset's manifest records,
+labels, split organization, and image-file availability.
+
+These checks do not establish the absence of every possible form of
+visual correlation, dataset bias, or leakage.
+
+
+
+---
+
+## V2 Architecture Comparison — Completed (2026-12-27)
+
+### Objective
+
+V2 compared three deep learning architectures for still-image facial manipulation detection:
+
+- Custom CNN
+- ResNet18
+- EfficientNet-B0
+
+The objective was to evaluate their classification behavior and compare their performance under a standardized training configuration.
+
+### Standardized Experimental Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Dataset | FaceForensics++ C23 prepared still-image dataset |
+| Training images | 3,100 |
+| Validation images | 700 |
+| Test images | 700 |
+| Input resolution | 128 × 128 |
+| Batch size | 16 |
+| Epochs | 10 |
+| Optimizer | Adam |
+| Learning rate | 0.001 |
+| Weight decay | 0.0001 |
+| Loss function | Weighted CrossEntropyLoss |
+| Class weights | Authentic = 2.5, Manipulated = 0.625 |
+| Random seed | 42 |
+| Device | CPU |
+
+### Architecture Comparison Results
+
+| Model | Parameters | Validation Accuracy | Validation Balanced Accuracy | Test Accuracy | Test Balanced Accuracy | Test ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Custom CNN | 421,570 | 0.8000 | 0.5000 | 0.8000 | 0.5000 | 0.4968 |
+| ResNet18 | 11,177,538 | 0.8000 | 0.5000 | 0.8000 | 0.5000 | 0.5049 |
+| EfficientNet-B0 | 4,010,110 | 0.8000 | 0.5000 | 0.8000 | 0.5000 | 0.4980 |
+
+### Prediction Behavior Analysis
+
+Validation prediction audits showed that all three models predicted all 700 validation samples as Manipulated.
+
+The test-set audits showed the same behavior:
+
+- Authentic predictions: 0
+- Manipulated predictions: 700
+- Accuracy: 80%
+- Balanced accuracy: 50%
+
+The 80% accuracy corresponds to the manipulated-class prevalence in the prepared dataset. It does not demonstrate effective discrimination between authentic and manipulated images.
+
+The test ROC-AUC values were approximately 0.50, indicating near-chance discrimination.
+
+### Probability Variability Analysis
+
+| Model | Mean P(Manipulated) | Standard Deviation |
+|---|---:|---:|
+| Custom CNN | 0.594519 | 0.006459 |
+| ResNet18 | 0.553515 | 0.016504 |
+| EfficientNet-B0 | 0.549192 | 0.003541 |
+
+The mean predicted manipulated probabilities were nearly identical for the actual Authentic and Manipulated validation classes. This indicates that the predicted scores did not meaningfully separate the two classes.
+
+### V2 Research Conclusion
+
+The V2 architecture comparison was completed operationally, including model training, checkpoint verification, validation and test evaluation, prediction behavior diagnostics, and consolidated comparison reporting.
+
+However, all three models exhibited majority-class prediction collapse under the current experimental setup. No architecture was established as a successful facial manipulation detector or a reliable winning model.
+
+These results are documented transparently as a negative experimental finding. Further investigation of training behavior and class discrimination is needed before making performance claims.
+
+### V2 Artifacts
+
+The following artifacts were generated in the Google Drive project output directory:
+
+- `V2_consolidated_architecture_comparison.csv`
+- `V2_Final_Research_Conclusion.md`
+
+Directory:
+
+`outputs/V2_Architecture_Comparison/comparison/`
+
+### Transition to V3
+
+V3 will focus on Prediction Reliability Assessment.
+
+The planned methodology will investigate controlled image-quality degradations:
+
+- JPEG compression
+- Blur
+- Gaussian noise
+- Resizing
+
+At Low, Medium, and High severity levels, detector response measurements will be studied, including Prediction Consistency (PC), Confidence Shift (CS), Feature Similarity (FS), and Quality Sensitivity (QS).
+
+A separate reliability estimator will be investigated to estimate whether the detector's original prediction is likely to be incorrect.
+
+V3 will be developed as the next research phase. Its implementation and results are not yet completed.
