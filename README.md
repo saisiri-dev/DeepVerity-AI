@@ -203,15 +203,21 @@ The held-out test split was evaluated using the threshold selected on the valida
 ```text
 DeepVerity-AI/
 ├── README.md
-├── DeepVerity_AI_V1_Results_Synthesis.md
+├── .gitignore
 ├── 00_Colab_Master_Notebook_20_Cells.ipynb
+├── DeepVerity_AI_V1_Results_Synthesis.md
 ├── docs/
 │   └── dataset_preparation.md
-└── .gitignore
+└── outputs/
+    └── V2_Architecture_Comparison/
+        ├── logs/
+        │   └── V2_training_config.json
+        └── comparison/
+            ├── V2_consolidated_architecture_comparison.csv
+            └── V2_Final_Research_Conclusion.md
 ```
 
-The repository currently contains the project overview, Colab master notebook,
-dataset preparation documentation, and the V1 experimental results synthesis report.
+The current GitHub repository contains the project overview, Colab master notebook, V1 experimental results synthesis, dataset preparation documentation, and the documented V2 architecture comparison artifacts, including the training configuration, consolidated comparison results, and final research conclusion.
 
 ### Planned Organization
 
