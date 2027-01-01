@@ -238,17 +238,15 @@ DeepVerity-AI/
 │   ├── models/
 │   ├── training/
 │   └── evaluation/
-├── experiments/
-│   ├── E1/
-│   ├── E2/
-│   ├── E3/
-│   ├── E4/
-│   ├── E5/
-│   ├── E6/
-│   ├── E7/
-│   └── E8/
 └── experiments/
-    └── additional experiment-specific organization as needed
+    ├── E1/
+    ├── E2/
+    ├── E3/
+    ├── E4/
+    ├── E5/
+    ├── E6/
+    ├── E7/
+    └── E8/
 ```
 
 These directories are planned and are not represented as existing repository contents.
