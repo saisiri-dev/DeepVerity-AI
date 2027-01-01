@@ -127,7 +127,7 @@ The original `manifest.csv` remains unchanged. The corrected manifest has not ye
 | Test | 140 | 560 | 700 |
 | **Total** | **900** | **3,600** | **4,500** |
 
-Each split contains 20% authentic and 80% manipulated samples. This class imbalance will be considered during model evaluation and result interpretation.
+Each split contains 20% authentic and 80% manipulated samples. This class imbalance was considered during model evaluation and result interpretation.
 
 The prepared image dataset and manifest are maintained separately in Google Drive to avoid committing large dataset files to GitHub.
 
@@ -213,7 +213,7 @@ DeepVerity-AI/
             └── V2_Final_Research_Conclusion.md
 ```
 
-The current GitHub repository contains the project overview, Colab master notebook, V1 experimental results synthesis, dataset preparation documentation, and the documented V2 architecture comparison artifacts, including the training configuration, consolidated comparison results, and final research conclusion.
+The current GitHub repository contains the project overview, Colab master notebook, V1 experimental results synthesis, dataset preparation documentation, V2 architecture comparison artifacts, the consolidated V3 prediction-reliability results, and the consolidated academic report in Markdown. The Word-format submission draft remains a separate document and is not stored in this repository.
 
 ### Planned Organization
 
@@ -244,7 +244,7 @@ These directories are planned and are not represented as existing repository con
 
 ## 📊 Evaluation Metrics
 
-The V1 framework is planned to evaluate detection performance using:
+The V1 framework evaluated detection performance using:
 
 - Accuracy
 - Balanced accuracy
@@ -324,7 +324,7 @@ V3 evaluated detector responses to controlled JPEG compression, blur, Gaussian n
 
 **Overall outcome:** the project completed its planned experimental phases, but neither the detector nor the separate reliability estimator was established as reliable or production-ready. The negative findings and limitations are retained explicitly rather than presenting the work as a successful detector.
 
-Detailed V1 findings are documented in `DeepVerity_AI_V1_Results_Synthesis.md`; V2 comparison artifacts remain under `outputs/V2_Architecture_Comparison/`; the consolidated V3 prediction-reliability results are available in [`outputs/V3_Prediction_Reliability/V3_Prediction_Reliability_Results.md`](outputs/V3_Prediction_Reliability/V3_Prediction_Reliability_Results.md).
+Detailed V1 findings are documented in `DeepVerity_AI_V1_Results_Synthesis.md`; V2 comparison artifacts remain under `outputs/V2_Architecture_Comparison/`; the consolidated V3 results are available in [`outputs/V3_Prediction_Reliability/V3_Prediction_Reliability_Results.md`](outputs/V3_Prediction_Reliability/V3_Prediction_Reliability_Results.md); and the consolidated academic report Markdown draft is available at [`reports/DeepVerity_AI_Final_Academic_Report_Draft6.md`](reports/DeepVerity_AI_Final_Academic_Report_Draft6.md).
 
 ## 👥 Team
 
@@ -338,7 +338,7 @@ This project is intended for academic research and educational purposes. Detecti
 
 ## 📜 License
 
-A license will be added once the project licensing decision is finalized.
+A license has not yet been selected; repository reuse and redistribution should therefore be treated as subject to the authors' permission until a license is added.
 
 <p align="center">
   <strong>DeepVerity AI — Towards More Reliable Facial Manipulation Detection</strong>
