@@ -1402,10 +1402,10 @@ Generated: 2026-12-26 04:16:48
 | E6 | avg_pooling | clean | 42 | 0.8 | 0.5 | 0.8889 | 0.4902 | 1.0 | 0.0 |
 
 #### Where to find everything
-See each folder in `experiments/` (E1_baseline ... E8_confidence) for tables, figures, predictions and checkpoints.
+The original experiment-specific folders (`experiments/E1_baseline` through `experiments/E8_confidence`) were maintained in the external project workspace. They are not currently included in this GitHub repository; the consolidated V1 results in Appendix A and the V1 results synthesis file are the available committed summaries.
 
 ---
 
 **Draft updated:** 2027-01-01
 
-**Document status:** Draft 6 — targeted bibliographic metadata checks and an internal structure/consistency pass completed; institutional formatting, official front matter, paper-by-paper full-text review where required, and supervisor approval remain pending.
+**Document status:** Draft 6 — targeted bibliographic metadata checks and a cross-artifact consistency audit against the committed V1, V2, and V3 result files completed; repository reproducibility boundaries documented. Institutional formatting, official front matter, paper-by-paper full-text review where required, and supervisor approval remain pending.
