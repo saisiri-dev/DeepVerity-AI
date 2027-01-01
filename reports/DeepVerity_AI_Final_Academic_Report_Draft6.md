@@ -346,6 +346,18 @@ added from the final execution environment or repository records if
 available. The documented V1 and V2 runs used CPU execution; no claim of
 GPU acceleration is made.
 
+**Code-availability boundary:** The GitHub repository contains the
+Colab notebook and consolidated result documentation, but it does not
+currently contain the complete V1 source package expected by the
+legacy guided workflow (including its `src/`, configuration, and
+dependency files). The complete V2 and V3 execution pipelines are also
+not included as runnable source code. The notebook therefore serves as
+a legacy V1 workflow and supplementary dataset-audit record, not as a
+single self-contained reproduction package for all research phases.
+The FaceForensics++ images and manifests are maintained externally and
+are not included in GitHub. These boundaries should be considered when
+interpreting reproducibility and attempting to rerun the experiments.
+
 # 5. V1 Experimental Results and Discussion
 
 V1 completed the eight core experiments on the prepared 4,500-image FaceForensics++ C23 dataset. The test split contained 140 Authentic and 560 Manipulated images. Source-group separation was audited with no overlap across splits.
