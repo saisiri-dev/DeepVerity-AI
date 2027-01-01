@@ -1,5 +1,7 @@
 # DeepVerity AI
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/saisiri-dev/DeepVerity-AI/blob/main/00_Colab_Master_Notebook_20_Cells.ipynb)
+
 ### A Deep Learning Approach for Still-Image Facial Manipulation Detection and Prediction Reliability Analysis
 
 **AI-Powered Facial Manipulation Detection • Deep Learning • Reliability Analysis**
@@ -7,6 +9,8 @@
 ---
 
 ## 📌 Overview
+
+> **Reproducibility note:** The Colab notebook contains the legacy V1 guided workflow and supplementary dataset-audit cells. It is not a self-contained implementation of all three phases. The legacy V1 workflow expects a separate `DeepVerity_AI_V1_Complete_Project.zip` package (including `src/`, configuration, and dependency files) that is not currently tracked in this repository. The full V2 and V3 execution pipelines are also not included as runnable source code; their results are documented in the artifacts linked below. A fresh clone alone is therefore not sufficient to reproduce every experiment.
 
 **DeepVerity AI** is a research-oriented deep learning project focused on detecting facial manipulations in still images and analyzing the reliability of the detector's predictions.
 
@@ -116,7 +120,7 @@ The corrected manifest was validated by:
 - Testing `FaceDataset` compatibility for all three splits.
 - Testing the actual `build_loaders()` function with the corrected manifest in memory.
 
-The original `manifest.csv` remains unchanged. The corrected manifest has not yet been permanently integrated into the main experiment pipeline.
+The original `manifest.csv` was preserved during this particular compatibility check. This note describes that corrected-manifest workflow only; it should not be read as a statement that every later manifest audit used the same file or path. Dataset manifests and image files are stored outside GitHub, so the exact Drive copy and version must be checked before reproducing an audit.
 
 ### Dataset Split
 
@@ -178,6 +182,8 @@ The E1 baseline establishes the reference model for the V1 experimental framewor
 
 The held-out test split was evaluated using the threshold selected on the validation set, with a fixed threshold of 0.5 also used for comparison. The V1 evaluation did not establish convincing discriminative performance for the Custom CNN.
 
+**Configuration distinction:** This E1 table records the 128 × 128 configuration stated for that experiment. Other V1 preparation/evaluation records and the notebook's standalone model smoke test refer to 224 × 224 inputs. These are not to be treated as one identical run configuration; the resolution used for each archived experiment must be taken from its corresponding run record.
+
 ## 🛠️ Technology Stack
 
 | **Technology** | **Purpose** |
@@ -217,11 +223,11 @@ DeepVerity-AI/
         └── V3_Prediction_Reliability_Results.md
 ```
 
-The current GitHub repository contains the project overview, Colab master notebook, V1 experimental results synthesis, dataset preparation documentation, V2 architecture comparison artifacts, the consolidated V3 prediction-reliability results, and the consolidated academic report in Markdown. The Word-format submission draft remains a separate document and is not stored in this repository.
+The current GitHub repository contains the project overview, Colab notebook, V1 experimental results synthesis, dataset preparation documentation, V2 architecture-comparison artifacts, V3 prediction-reliability results, and the academic report in Markdown. The Word-format submission draft is separate and is not stored in this repository. The notebook's saved execution outputs have been cleared; run the relevant cells in a configured Colab runtime to regenerate outputs.
 
 ### Planned Organization
 
-The following structure represents the intended organization as the project evolves:
+The following structure is illustrative only and represents a possible future organization; these source-code directories are not currently present in the GitHub repository:
 
 ```text
 DeepVerity-AI/
