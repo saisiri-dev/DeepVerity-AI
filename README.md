@@ -26,7 +26,7 @@ Beyond classification accuracy, DeepVerity AI emphasizes controlled experimentat
 
 ## 🧠 Research Roadmap
 
-The project is organized into three planned versions.
+The project was organized into three experimental versions. V1 and V2 were completed, and V3 was conducted as an exploratory prediction-reliability study.
 
 ### V1 — Custom CNN-Based Facial Manipulation Detection
 
@@ -57,11 +57,7 @@ The goal is to study differences in detection performance and generalization beh
 
 ### V3 — Prediction Reliability Assessment
 
-The third version introduces a separate reliability assessment component.
-
-It aims to estimate whether the detector's original prediction is likely to be incorrect, using reliability-related signals.
-
-This component is intended to complement the primary detection model rather than replace it.
+The third version investigated a separate reliability assessment component. Controlled image-quality transformations were applied to sampled images, and detector-response features were evaluated as signals for estimating whether an original prediction was incorrect. The study is exploratory: it did not establish a dependable or production-ready reliability estimator.
 
 ## 📂 Dataset
 
@@ -264,7 +260,7 @@ The V1 framework is planned to evaluate detection performance using:
 - Prediction confidence
 - False-positive and false-negative analysis
 
-Reliability assessment metrics will be specified as the V3 methodology is finalized.
+V3 additionally examined Prediction Consistency (PC), Confidence Shift (CS), Feature Similarity (FS), and Quality Sensitivity (QS), alongside held-out ROC-AUC and balanced accuracy for the separate error-risk estimator.
 
 ## 🔬 Research Focus
 
@@ -279,7 +275,7 @@ DeepVerity AI focuses on the following research themes:
 
 ## 🚧 Project Status
 
-**Current Phase: V2 Architecture Comparison Completed — V3 Prediction Reliability Assessment Next**
+**Current Phase: V1 and V2 completed; V3 exploratory prediction-reliability assessment completed**
 
 ### V1 — Completed
 
@@ -313,13 +309,22 @@ At a fixed threshold of 0.50, the baseline predicted every test sample as manipu
 
 The experiments are documented as empirical findings. Completion of V1 does not imply successful or reliable detection.
 
-### Next Phases
+### V2 — Completed
 
-- **V2:** Architecture comparison completed. All three models exhibited majority-class prediction collapse; findings and limitations are documented.
-- **V3:** Develop and evaluate a separate prediction-error-risk/reliability estimator using controlled image-quality variations.
+The Custom CNN, ResNet18, and EfficientNet-B0 were compared under a standardized configuration. All three models exhibited majority-class prediction collapse. Their 80% test accuracy reflected the 80% manipulated-class prevalence; balanced accuracy was 0.50 and ROC-AUC was approximately 0.50. No architecture was established as a successful detector.
 
-Detailed experiment-level findings are documented in
-`DeepVerity_AI_V1_Results_Synthesis.md`.
+### V3 — Exploratory Study Completed
+
+V3 evaluated detector responses to controlled JPEG compression, blur, Gaussian noise, and resizing at three severity levels. The study used 50 sampled source images and generated 600 altered-image response records (12 variants per source image).
+
+- The frozen detector's predicted class remained unchanged across the tested degradations (100% prediction consistency).
+- Confidence changes were negligible and feature similarity remained approximately 1, indicating that the frozen detector's responses were largely insensitive to the tested transformations.
+- Held-out reliability-estimator configurations did not demonstrate dependable discrimination, and adding dynamic response features did not establish a robust improvement on the held-out split.
+- A supplementary repeated stratified 5-fold cross-validation analysis (10 repeats) produced a mean ROC-AUC of 0.6016 for the dynamic-feature configuration versus 0.5124 for confidence-only. Because the analysis used only 50 source images and repeated folds are correlated, this is exploratory evidence, not independent validation.
+
+**Overall outcome:** the project completed its planned experimental phases, but neither the detector nor the separate reliability estimator was established as reliable or production-ready. The negative findings and limitations are retained explicitly rather than presenting the work as a successful detector.
+
+Detailed V1 findings are documented in `DeepVerity_AI_V1_Results_Synthesis.md`; V2 comparison artifacts remain under `outputs/V2_Architecture_Comparison/`.
 
 ## 👥 Team
 
@@ -559,7 +564,7 @@ Directory:
 
 ### Transition to V3
 
-V3 will focus on Prediction Reliability Assessment.
+V3 investigated Prediction Reliability Assessment as an exploratory phase.
 
 The planned methodology will investigate controlled image-quality degradations:
 
@@ -570,6 +575,36 @@ The planned methodology will investigate controlled image-quality degradations:
 
 At Low, Medium, and High severity levels, detector response measurements will be studied, including Prediction Consistency (PC), Confidence Shift (CS), Feature Similarity (FS), and Quality Sensitivity (QS).
 
-A separate reliability estimator will be investigated to estimate whether the detector's original prediction is likely to be incorrect.
+A separate reliability estimator was evaluated to estimate whether the detector's original prediction was likely to be incorrect. The held-out evaluation did not establish dependable discrimination. The supplementary cross-validation signal is exploratory and is not treated as independent validation.
 
-V3 will be developed as the next research phase. Its implementation and results are not yet completed.
+
+---
+
+## V3 Prediction Reliability Assessment — Exploratory Results
+
+### Objective and Protocol
+
+V3 investigated whether changes in a frozen detector's response to controlled image-quality transformations could provide signals about the risk that its original prediction was incorrect. The transformations were JPEG compression, blur, Gaussian noise, and resizing, each evaluated at Low, Medium, and High severity.
+
+The response study used 50 sampled source images. Each source image generated 12 altered versions, producing 600 altered-image response records in addition to the original-image responses. The detector was frozen during this analysis.
+
+### Detector Response Findings
+
+- **Prediction Consistency (PC):** predicted classes remained unchanged across the tested degradation variants (100% consistency).
+- **Confidence Shift (CS):** confidence changes were negligible.
+- **Feature Similarity (FS):** internal feature similarity remained approximately 1.
+- **Quality Sensitivity (QS):** the detector showed little measurable response variation under the tested transformations.
+
+These results indicate limited response variation in this particular frozen detector and test protocol. They do not establish robustness or correctness; a detector that consistently repeats an incorrect prediction is not reliable.
+
+### Reliability Estimator Findings
+
+The separate estimator was evaluated using original detector confidence and additional static/dynamic response features. Held-out configurations did not demonstrate dependable discrimination, and the addition of dynamic features did not establish a robust improvement on the held-out split.
+
+A supplementary repeated stratified 5-fold cross-validation analysis with 10 repeats reported mean ROC-AUC values of 0.6016 for the dynamic-feature configuration and 0.5124 for confidence-only. The analysis involved only 50 source images; repeated folds are correlated and should not be interpreted as independent statistical validation. This result is exploratory and requires confirmation on a substantially larger, independently grouped dataset.
+
+### V3 Conclusion and Limitations
+
+V3 was completed as an exploratory investigation, not as a validated reliability system. The detector's responses were largely unchanged by the tested degradations, while the held-out estimator did not demonstrate dependable prediction-error discrimination. Neither the detector nor the reliability estimator should be used for real-world authenticity decisions.
+
+Future work would require a stronger detector, more diverse and independently sourced data, larger source-level evaluation, calibrated uncertainty measures, and external validation.
