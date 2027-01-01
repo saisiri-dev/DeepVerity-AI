@@ -204,13 +204,17 @@ DeepVerity-AI/
 ├── DeepVerity_AI_V1_Results_Synthesis.md
 ├── docs/
 │   └── dataset_preparation.md
+├── reports/
+│   └── DeepVerity_AI_Final_Academic_Report_Draft6.md
 └── outputs/
-    └── V2_Architecture_Comparison/
-        ├── logs/
-        │   └── V2_training_config.json
-        └── comparison/
-            ├── V2_consolidated_architecture_comparison.csv
-            └── V2_Final_Research_Conclusion.md
+    ├── V2_Architecture_Comparison/
+    │   ├── logs/
+    │   │   └── V2_training_config.json
+    │   └── comparison/
+    │       ├── V2_consolidated_architecture_comparison.csv
+    │       └── V2_Final_Research_Conclusion.md
+    └── V3_Prediction_Reliability/
+        └── V3_Prediction_Reliability_Results.md
 ```
 
 The current GitHub repository contains the project overview, Colab master notebook, V1 experimental results synthesis, dataset preparation documentation, V2 architecture comparison artifacts, the consolidated V3 prediction-reliability results, and the consolidated academic report in Markdown. The Word-format submission draft remains a separate document and is not stored in this repository.
@@ -235,9 +239,8 @@ DeepVerity-AI/
 │   ├── E6/
 │   ├── E7/
 │   └── E8/
-└── reports/
-    ├── dataset_audits/
-    └── experiment_results/
+└── experiments/
+    └── additional experiment-specific organization as needed
 ```
 
 These directories are planned and are not represented as existing repository contents.
