@@ -50,7 +50,9 @@ The findings should be reported transparently as a negative experimental result.
 Further investigation of the training behavior and class discrimination is needed
 before making performance claims.
 
-## Transition to V3
-V3 will focus on Prediction Reliability Assessment. It will investigate whether
-controlled image-quality degradations and detector response measurements can
-provide additional information for assessing prediction reliability.
+## Transition to V3 — Completed Exploratory Follow-on
+The subsequent V3 exploratory study investigated whether controlled image-quality
+degradations and detector-response measurements could provide additional
+information for assessing prediction reliability. The completed V3 protocol,
+results, and limitations are documented in
+`outputs/V3_Prediction_Reliability/V3_Prediction_Reliability_Results.md`.
