@@ -264,18 +264,31 @@ or a successful reliability estimator.
 - The experiments do not establish generalization to external datasets
   or real-world image distributions.
 
-## 13. Next Research Direction
+## 13. Completed Follow-on Research Phases
 
-### V2 — Architecture Comparison
+### V2 — Architecture Comparison (Completed)
 
-V2 will compare the Custom CNN with ResNet18 and EfficientNet-B0 under
-a documented and controlled evaluation setup. The V1 baseline will
-serve as a reference point, not as a successful detector.
+V2 compared the Custom CNN with ResNet18 and EfficientNet-B0 under a
+standardized training and evaluation configuration. All three models
+exhibited majority-class prediction behavior. Their 80% test accuracy
+reflected the 80% Manipulated-class prevalence; balanced accuracy was
+0.50 and ROC-AUC was approximately 0.50. No architecture was
+established as a successful detector. Detailed results are documented
+in `outputs/V2_Architecture_Comparison/comparison/V2_Final_Research_Conclusion.md`.
 
-### V3 — Prediction Reliability Assessment
+### V3 — Prediction Reliability Assessment (Exploratory; Completed)
 
-V3 will investigate a separate estimator of prediction-error risk.
-Reliability-related claims will require an explicit methodology,
-appropriate target definition, validation, and evaluation. The current
-V1 confidence analysis alone is not sufficient to establish this
-component.
+V3 investigated a separate estimator of prediction-error risk using
+controlled image-quality transformations and detector-response
+features. The held-out estimator did not demonstrate dependable
+prediction-correctness discrimination. Supplementary repeated
+source-level cross-validation showed an exploratory dynamic-feature
+signal, but the small source-image sample and correlated repeated folds
+do not establish independent validation. Detailed results and
+limitations are documented in
+`outputs/V3_Prediction_Reliability/V3_Prediction_Reliability_Results.md`.
+
+The completed V2 and V3 studies do not change the negative V1
+conclusion: the V1 Custom CNN did not demonstrate convincing
+discrimination on the held-out test split. Neither the detector nor
+the separate reliability estimator is established as production-ready.
