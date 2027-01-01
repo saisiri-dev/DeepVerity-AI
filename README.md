@@ -605,3 +605,7 @@ A supplementary repeated stratified 5-fold cross-validation analysis with 10 rep
 V3 was completed as an exploratory investigation, not as a validated reliability system. The detector's responses were largely unchanged by the tested degradations, while the held-out estimator did not demonstrate dependable prediction-error discrimination. Neither the detector nor the reliability estimator should be used for real-world authenticity decisions.
 
 Future work would require a stronger detector, more diverse and independently sourced data, larger source-level evaluation, calibrated uncertainty measures, and external validation.
+
+## Project Inventory and Submission Status
+
+See [PROJECT_INVENTORY.md](PROJECT_INVENTORY.md) for the verified Drive/GitHub artifact inventory, reproducibility boundaries, research status, and remaining academic-submission requirements.
