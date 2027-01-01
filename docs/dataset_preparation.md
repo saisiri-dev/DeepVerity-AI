@@ -142,7 +142,7 @@ The manifest supports reproducible dataset loading and split-aware model trainin
 
 ## 9. Dataset Storage
 
-The dataset artifacts are maintained in Google Drive.
+The dataset artifacts were maintained separately in Google Drive during the preparation and audit workflow; they are not stored in this GitHub repository.
 
 Root directory:
 
@@ -167,11 +167,13 @@ The 4,500 extracted images and original MP4 videos are not committed to the GitH
 
 ## 10. Dataset Preparation Status
 
-**Status: Completed and validated.**
+**Preparation milestone: completed and validated at the time of the recorded audit.**
 
-The selected FaceForensics++ remote dataset subset has been downloaded, split, processed, standardized, and audited.
+The selected FaceForensics++ remote dataset subset was downloaded, split, processed, standardized, and audited. The documented audit recorded 4,500 readable images, 450 video groups, 10 frames per video, and no source-pair overlap across the three splits.
 
-This dataset preparation milestone establishes the foundation for the V1 custom CNN implementation and controlled experiments.
+**Reproduction limitation:** The dataset, extracted frames, and manifests are external Google Drive artifacts and are not committed here. Their current availability at the documented Drive path is not guaranteed. Before rerunning an audit or training workflow, remount Drive, verify that the dataset directory and exact manifest file exist, and confirm that the manifest rows and image paths match the recorded configuration. The historical validation results do not prove that those external files are currently present.
+
+This dataset preparation milestone establishes the recorded foundation for the V1 custom CNN implementation and controlled experiments.
 
 ---
 
