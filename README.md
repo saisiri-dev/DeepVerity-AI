@@ -324,7 +324,7 @@ V3 evaluated detector responses to controlled JPEG compression, blur, Gaussian n
 
 **Overall outcome:** the project completed its planned experimental phases, but neither the detector nor the separate reliability estimator was established as reliable or production-ready. The negative findings and limitations are retained explicitly rather than presenting the work as a successful detector.
 
-Detailed V1 findings are documented in `DeepVerity_AI_V1_Results_Synthesis.md`; V2 comparison artifacts remain under `outputs/V2_Architecture_Comparison/`.
+Detailed V1 findings are documented in `DeepVerity_AI_V1_Results_Synthesis.md`; V2 comparison artifacts remain under `outputs/V2_Architecture_Comparison/`; the consolidated V3 prediction-reliability results are available in [`outputs/V3_Prediction_Reliability/V3_Prediction_Reliability_Results.md`](outputs/V3_Prediction_Reliability/V3_Prediction_Reliability_Results.md).
 
 ## 👥 Team
 
