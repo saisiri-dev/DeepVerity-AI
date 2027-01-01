@@ -32,7 +32,7 @@ The project was organized into three experimental versions. V1 and V2 were compl
 
 The first version establishes the core detection framework.
 
-**Planned components:**
+**Implemented and evaluated components:**
 
 - Custom CNN implementation using PyTorch.
 - Dataset preparation and integrity validation.
@@ -47,13 +47,13 @@ The first version establishes the core detection framework.
 
 The second version extends V1 through comparative architecture evaluation.
 
-**Architectures planned:**
+**Architectures evaluated:**
 
 - Custom CNN
 - ResNet18
 - EfficientNet-B0
 
-The goal is to study differences in detection performance and generalization behavior.
+The comparison was completed under a standardized configuration. All three models exhibited majority-class prediction collapse; none was established as a successful detector.
 
 ### V3 — Prediction Reliability Assessment
 
@@ -387,10 +387,7 @@ Therefore, accuracy and average precision must be interpreted in the context of 
 
 ### Research Interpretation
 
-The completed V1 experiments do not establish that the custom CNN is a reliable facial manipulation detector.
-The results are treated as empirical findings rather than successful-performance claims.
-
-The V1 findings provide the basis for future comparison with ResNet18 and EfficientNet-B0 in V2, and for the separate prediction reliability assessment planned in V3.
+The completed V1 experiments do not establish that the custom CNN is a reliable facial manipulation detector. The results are treated as empirical findings rather than successful-performance claims. V2 architecture comparison and the exploratory V3 prediction-reliability assessment have also been completed; their negative and limited findings are documented below.
 
 Detailed experimental results and interpretation are documented in:
 `DeepVerity_AI_V1_Results_Synthesis.md`
@@ -562,20 +559,9 @@ Directory:
 
 `outputs/V2_Architecture_Comparison/comparison/`
 
-### Transition to V3
+### V3 Completion
 
-V3 investigated Prediction Reliability Assessment as an exploratory phase.
-
-The planned methodology will investigate controlled image-quality degradations:
-
-- JPEG compression
-- Blur
-- Gaussian noise
-- Resizing
-
-At Low, Medium, and High severity levels, detector response measurements will be studied, including Prediction Consistency (PC), Confidence Shift (CS), Feature Similarity (FS), and Quality Sensitivity (QS).
-
-A separate reliability estimator was evaluated to estimate whether the detector's original prediction was likely to be incorrect. The held-out evaluation did not establish dependable discrimination. The supplementary cross-validation signal is exploratory and is not treated as independent validation.
+The exploratory V3 study applied JPEG compression, blur, Gaussian noise, and resizing at three severity levels to 50 sampled source images, producing 600 altered-image response records. Prediction consistency was 100%, confidence shifts were negligible, and feature similarity remained approximately 1. The held-out reliability estimator did not demonstrate dependable discrimination. A supplementary repeated cross-validation signal (mean ROC-AUC 0.6016 for dynamic features versus 0.5124 for confidence-only) is exploratory because it is based on only 50 source images and correlated repeated folds; it is not independent validation.
 
 
 ---
