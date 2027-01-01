@@ -184,6 +184,8 @@ The held-out test split was evaluated using the threshold selected on the valida
 
 **Configuration distinction:** This E1 table records the 128 × 128 configuration stated for that experiment. Other V1 preparation/evaluation records and the notebook's standalone model smoke test refer to 224 × 224 inputs. These are not to be treated as one identical run configuration; the resolution used for each archived experiment must be taken from its corresponding run record.
 
+**Architecture-count distinction:** The E1 table records 421,921 parameters, the V2 comparison reports 421,570 for its Custom CNN, and the notebook smoke-test implementation reports 422,530. These counts refer to recorded model implementations/configurations that have not yet been reconciled to one canonical source definition. Do not quote them interchangeably or assume the model variants are identical.
+
 ## 🛠️ Technology Stack
 
 | **Technology** | **Purpose** |
@@ -538,6 +540,8 @@ The test-set audits showed the same behavior:
 The 80% accuracy corresponds to the manipulated-class prevalence in the prepared dataset. It does not demonstrate effective discrimination between authentic and manipulated images.
 
 The test ROC-AUC values were approximately 0.50, indicating near-chance discrimination.
+
+The Custom CNN parameter count in the V2 comparison (421,570) differs from the V1 E1 record (421,921) and the notebook smoke-test model (422,530). The repository does not yet contain a single canonical model-definition file that reconciles these variants; the counts are therefore reported in their respective experiment contexts.
 
 ### Probability Variability Analysis
 
